@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gautama Bharadwaj</title>
+<meta name="description" content="Gautama Bharadwaj, software engineer in Folsom, California. Projects, architecture, experience and research.">
+<meta property="og:title" content="Gautama Bharadwaj">
+<meta property="og:description" content="Software engineer in Folsom, California. Plug into a project to try it and see how it's built.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gautama-bharadwaj.github.io/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --orange:#ff6f2e; --blue:#1b1296; --ink:#120b52; --lilac:#cdbcf8; --pale:#efe9ff; --white:#fff;
+  --gut:clamp(18px,4vw,56px); --cable:clamp(9px,1.15vw,15px); --lane:clamp(46px,9vw,130px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--blue) var(--orange)}
+body{margin:0;background:var(--orange);color:var(--ink);font:400 17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--blue);color:#fff}
+h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:Anybody,Onest,sans-serif;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.page{position:relative;overflow-x:clip}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gut);position:relative;z-index:2}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;padding:12px 18px;z-index:20;border-radius:8px}
+.skip:focus{top:12px}
+.cables{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#under{z-index:1}#over{z-index:6}
+.cables path.c{fill:none;stroke:var(--blue);stroke-width:var(--cable);stroke-linecap:butt;stroke-linejoin:round}
+
+/* hero */
+nav{display:flex;justify-content:flex-end;gap:4px 26px;padding-block:14px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;padding:10px 0;min-height:44px}
+nav a:hover{text-decoration:underline}
+.top{position:relative}
+h1{font-weight:850;font-stretch:128%;font-size:clamp(36px,10.1vw,129px);line-height:.97;letter-spacing:-.03em;color:var(--blue);white-space:nowrap}
+h1 span{display:block}
+h1 i{font-style:normal}
+h1 i.cut{margin-left:.025em}
+.intro{position:absolute;right:0;top:-2px;width:min(24.5vw,350px);font-size:clamp(16px,1.3vw,18.5px);line-height:1.4;font-weight:500}
+.slack{height:clamp(112px,10vw,140px)}
+
+/* dock */
+.dock{background:var(--blue);color:#fff;border-radius:34px;padding:0 14px 14px}
+.ports{display:grid;grid-template-columns:repeat(7,1fr);scrollbar-width:none}
+.ports::-webkit-scrollbar{display:none}
+.port{background:none;border:0;color:#fff;padding:13px 6px 16px;display:grid;justify-items:center;gap:12px;font-weight:600;font-size:15px;line-height:1.2;border-radius:20px}
+.port b{display:block;width:62px;height:20px;border-radius:10px;background:#07033c;border:2px solid #7f74e8;position:relative}
+.port b::after{content:"";position:absolute;left:12px;right:12px;top:6px;height:4px;border-radius:2px;background:#7f74e8}
+.port:hover b,.port.near b{border-color:#fff}
+.port.near b{background:var(--orange)}
+.port span{padding:2px 8px;border-radius:8px}
+.port[aria-selected=true] span{background:var(--lilac);color:var(--ink)}
+.port:focus-visible{outline-offset:-4px}
+.screen{border-radius:22px;overflow:hidden;display:grid;background:#fff;color:var(--ink)}
+.panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,60px);padding:clamp(22px,3vw,40px);background:var(--bg);color:var(--fg,var(--ink));align-items:start}
+.panel:not(.on){display:none}
+.panel h3{font-size:clamp(28px,3vw,44px);font-weight:800;font-stretch:112%;line-height:1.02;letter-spacing:-.02em;margin-bottom:14px}
+.panel p{max-width:52ch}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:16px;font-weight:650}
+.links a{padding:10px 0}
+.links a:hover{text-decoration-thickness:4px}
+.note{font-size:14px;margin-top:12px}
+.stat{display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;padding:14px 14px 2px;font-size:15px;font-weight:500}
+.stat span+span{color:#c9c2ff}
+.screen{position:relative}
+.inst{position:absolute;inset:0;z-index:3;background:#07033c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:clamp(28px,3.4vw,52px) 24px 24px;text-align:center;clip-path:inset(0)}
+.inst.gone{transition:clip-path .45s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 100% 0);pointer-events:none}
+.inst svg{width:92px;height:92px}
+.inst .q{transition:opacity .2s}.inst.known .q{opacity:0}.inst .ok{opacity:0;transition:opacity .2s}.inst.known .ok{opacity:1}
+.inst b{font:800 clamp(24px,3vw,40px)/1.05 Anybody,sans-serif;font-stretch:112%}
+.inst p{min-height:1.6em}
+.inst .bar{width:min(300px,70%);height:12px;border-radius:6px;background:#2b2190;overflow:hidden}
+.inst .bar i{display:block;height:100%;width:0;background:var(--orange)}
+
+.mine{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 28px;padding:6px 14px 16px}
+.mine h2{font-family:Anybody,sans-serif;font-size:clamp(24px,2.5vw,34px);font-weight:800;font-stretch:115%;letter-spacing:-.02em;line-height:1.1}
+.mine p{font-weight:500;font-size:16px}
+.seg{display:inline-flex;border:2px solid currentColor;border-radius:26px;padding:3px;margin:4px 0 18px}
+.seg button{border:0;background:none;border-radius:22px;min-height:44px;padding:8px 18px;font-weight:650;white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--fg,var(--ink));color:var(--bg)}
+.panel.built{grid-template-columns:minmax(0,1fr);gap:26px}
+.built .tx0{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 clamp(24px,4vw,60px)}
+.built .demo{display:none}
+
+/* architecture */
+.arch[hidden]{display:none}
+.flows{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.flows button{border:2px solid currentColor;background:none;border-radius:22px;min-height:44px;padding:6px 18px;font-weight:600}
+.flows [aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.board{background:#fff;color:var(--ink);border-radius:18px;padding:16px;overflow-x:auto}
+.board svg{display:block;width:100%;min-width:920px;height:auto;font-family:Onest,sans-serif;fill:var(--ink)}
+.zone{fill:var(--pale)}.zt{font-size:15px;font-weight:650}.tag{font-size:14px;text-anchor:middle}
+.nd rect{fill:#fff;stroke:var(--blue);stroke-width:2.5}.nd text{text-anchor:middle}.nt{font-size:17px;font-weight:700}.ns{font-size:14px}
+.nd.on rect{fill:#ffd9c6;stroke:#c93c00}
+.edge{fill:none;stroke:#a99be6;stroke-width:5}.edge.on{stroke:var(--orange)}
+.pk{opacity:0}.pk rect,.pk path{fill:var(--orange);stroke:var(--blue);stroke-width:3.5}
+.steps{list-style:none;counter-reset:s;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px 24px}
+.steps li{counter-increment:s;opacity:.72;font-size:16px;line-height:1.45}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;font-weight:700;margin-bottom:8px}
+.steps li.on{opacity:1}.steps li.on::before{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.arch h4{font-size:clamp(22px,2.2vw,30px);font-weight:800;font-stretch:112%;margin:34px 0 14px}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,4vw,60px)}
+.why dt{font-weight:700;margin-bottom:2px}
+
+/* home */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:#fff;border-radius:18px;padding:16px;min-height:142px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:0;text-align:left}
+.tile svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
+.tile b{font-size:17px}.tile span{font-size:15px}
+.tile[aria-pressed=true]{background:var(--blue);color:#fff}
+.tile:hover{outline:3px solid var(--blue)}
+.trail{margin-top:16px;min-height:3.2em;font-weight:550}
+
+/* demos */
+.demo{width:100%}
+.read{font-weight:600;margin-bottom:14px;min-height:1.5em}
+.read em{font:800 clamp(34px,3.6vw,52px)/1 Anybody,sans-serif;font-stretch:112%;margin-right:10px;font-variant-numeric:tabular-nums}
+.bars{display:grid;grid-template-columns:repeat(19,1fr);gap:3px;align-items:end;height:clamp(170px,23vw,300px)}
+.bars button{border:0;background:none;padding:0;height:100%;display:flex;align-items:flex-end}
+.bars i{display:block;width:100%;background:#8c78dc;border-radius:4px 4px 0 0}
+.bars .late i{background:var(--blue)}
+.bars [aria-pressed=true] i{background:#c93c00}
+.axis{display:flex;justify-content:space-between;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.pitch{position:relative;height:330px;border:2px solid #bfe8d0;border-radius:10px;background:linear-gradient(#bfe8d0,#bfe8d0) 50%/100% 2px no-repeat}
+.pitch::before{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;border:2px solid #bfe8d0;border-radius:50%;transform:translate(-50%,-50%)}
+.pl{position:absolute;transform:translate(-50%,-50%);border:0;background:none;color:#fff;display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;line-height:1.15;padding:2px}
+.pl b{background:#fff;color:#0b4a2e;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:16px;font-variant-numeric:tabular-nums}
+.pl span{background:#0a5a37;padding:1px 5px;border-radius:4px}
+.pl[aria-pressed=true] b{background:#ffd84d;color:var(--ink)}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;align-items:center}
+.fc svg{width:100%;height:auto;display:block;overflow:visible;font:14px Onest,sans-serif}
+label{display:block;font-weight:600;font-size:15px}
+label output{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);display:block;margin:0}
+#p-couch{grid-template-columns:minmax(0,1fr);gap:30px}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 clamp(24px,4vw,60px);align-items:start}
+.tvset{display:grid;grid-template-columns:minmax(0,1fr) 23.5%;grid-template-areas:"tv ph" "pick pick";gap:20px 24px}
+.tvset img{display:block;width:100%;border-radius:16px}
+.tvset .tv{grid-area:tv;aspect-ratio:16/9}
+.tvset .ph{grid-area:ph;align-self:end;border-radius:22px;border:5px solid #7a4a9c;aspect-ratio:390/580;object-fit:cover;object-position:top}
+.pick{grid-area:pick;display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.pick button{border:2px solid #b98bd8;background:none;border-radius:22px;min-height:44px;padding:6px 18px;font-weight:600}
+.pick [aria-pressed=true]{background:#ffc94a;border-color:#ffc94a;color:#2b0f3f}
+.row{display:grid;grid-template-columns:94px minmax(0,1fr) 98px;gap:14px;align-items:center;font-weight:600;min-height:48px}
+.track{height:22px;position:relative;background:#ffb795;border-radius:4px}
+.track::before{content:"";position:absolute;left:41.7%;width:41.6%;inset-block:-6px;border-inline:2px dashed var(--ink)}
+.track i{position:absolute;inset:0 auto 0 0;background:#b63400;border-radius:4px;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+.track.in i{background:var(--blue)}
+.step{display:flex;gap:6px;justify-content:flex-end}
+.step button{width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:22px;line-height:1}
+.led{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:start}
+.cat{margin-bottom:14px;font-weight:600;font-size:15px}
+.cat div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.cat .m{height:12px;background:#e3b51a;border-radius:3px;margin-top:5px;overflow:hidden;display:block}
+.cat .m i{display:block;height:100%;background:var(--ink);transition:width .3s cubic-bezier(.2,.8,.2,1)}
+.cat.over .m i{background:#b3261e}
+.tx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:7px 0;border-bottom:1px solid #b98f00}
+.tx label{font-weight:500}
+.tx label small{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.tx select{min-height:44px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:0 8px;font-size:16px}
+
+/* experience */
+section h2{font-size:clamp(32px,6vw,84px);font-weight:850;font-stretch:128%;letter-spacing:-.03em;line-height:.95;color:var(--blue)}
+.exp{background:var(--lilac);margin-top:-190px;padding-top:calc(190px + clamp(110px,12vw,170px));padding-bottom:clamp(110px,13vw,190px)}
+.exp .wrap{padding-left:calc(var(--gut) + var(--lane))}
+.job{margin-top:clamp(56px,8vw,110px)}
+.job>header{position:relative;margin-bottom:30px}
+.job h3{font-size:clamp(27px,3.2vw,46px);font-weight:800;font-stretch:115%;line-height:1.04;letter-spacing:-.02em}
+.job header p{font-weight:600;margin-top:8px}
+.node{position:absolute;left:calc(var(--lane)*-.72);top:clamp(4px,.7vw,12px);width:0;height:28px}
+.grp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:8px clamp(24px,4vw,56px);padding-block:26px;border-top:2px solid var(--blue)}
+.grp h4{font-size:21px;font-weight:750;line-height:1.18;font-stretch:105%}
+.grp h4 small{display:block;font:500 16px/1.4 Onest,sans-serif;margin-top:6px}
+.grp li,.grp p{max-width:68ch}
+.grp li+li{margin-top:12px}
+
+/* research */
+.res{background:#fff;padding-block:clamp(70px,8vw,120px) clamp(100px,11vw,160px)}
+.res .wrap{padding-right:calc(var(--gut) + var(--lane))}
+.res h2+*{margin-top:clamp(34px,4vw,56px)}
+.lead{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+.thesis{background:var(--blue);color:#fff;border-radius:28px;padding:clamp(24px,3vw,42px)}
+.thesis h3{font-size:clamp(26px,2.9vw,42px);font-weight:800;font-stretch:112%;line-height:1.04;letter-spacing:-.02em;margin-bottom:16px}
+.thesis svg{display:block;width:100%;height:auto;margin-bottom:8px}
+.lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:24px}
+.plain li{padding-block:16px;border-bottom:2px solid var(--lilac)}
+.plain li:first-child{padding-top:0}
+.plain strong{display:block;font-weight:700}
+.sub{font-size:clamp(26px,2.8vw,38px);font-weight:800;font-stretch:115%;letter-spacing:-.02em;color:var(--blue);margin-top:clamp(56px,6vw,84px);margin-bottom:22px}
+.thesis+.sub{margin-top:36px;margin-bottom:14px}
+.pubs li{max-width:76ch;margin-bottom:14px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,5vw,72px)}
+.skills dt{font-weight:750;font-family:Anybody,sans-serif;font-size:19px;margin-bottom:4px}
+
+/* contact */
+.con{background:var(--orange);padding-block:clamp(120px,13vw,190px) 40px}
+.box{background:var(--blue);color:#fff;border-radius:34px;padding:clamp(28px,5vw,72px);position:relative}
+.box h2{color:#fff}
+.box p{margin-top:18px;max-width:46ch;font-size:19px}
+.act{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.act a{background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none;border-radius:30px;padding:15px 28px;min-height:56px}
+.act a+a{background:var(--lilac)}
+.act a:hover{background:#fff}
+.sock{position:absolute;top:13px;right:calc(var(--lane)*.72 - 31px);width:62px;height:20px;border-radius:10px;background:#07033c;border:2px solid #7f74e8}
+footer{padding-top:28px;font-size:15px;font-weight:500}
+
+/* home automation tiles act on the whole page for a few seconds */
+#fx{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden;contain:strict;color:var(--ink)}
+#fx>*{position:absolute}
+.dark,.air{inset:0;opacity:0;transition:opacity .5s}
+.show.dark{opacity:1}.show.air{opacity:.34}
+.dark{background:radial-gradient(circle at var(--x) var(--y),rgba(7,3,44,0) 70px,rgba(7,3,44,.93) 230px)}
+.eq{left:0;right:0;bottom:0;height:24vh;display:flex;align-items:flex-end;gap:6px;padding-inline:6px;transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.eq.show{transform:none}
+.eq i{flex:1;height:100%;border-radius:8px 8px 0 0;transform-origin:bottom;transform:scaleY(.35);animation:eq .5s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.12)}to{transform:scaleY(var(--h))}}
+.gust{height:6px;border-radius:3px;background:#fff;left:-30vw;animation:gust 1.1s cubic-bezier(.4,0,.6,1) both}
+@keyframes gust{to{transform:translateX(170vw)}}
+.windy .tile,.windy .port span,.windy .mine h2,.windy .panel h3,.windy .intro,.windy nav a{animation:sway .55s ease-in-out infinite alternate;transform-origin:0 100%}
+.windy .tile:nth-child(even),.windy .port:nth-child(even) span,.windy nav a:nth-child(even){animation-delay:-.3s}
+@keyframes sway{from{transform:skewX(-2deg)}to{transform:skewX(-9deg) translateX(5px)}}
+.tile.spin svg{animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ad{width:min(250px,44vw);padding:16px 18px 18px;border-radius:14px;border:4px solid var(--ink);font-weight:600;font-size:15px;line-height:1.35;transform:scale(0) rotate(var(--r));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.ad.show{transform:scale(1) rotate(var(--r))}
+.ad b{display:block;font:800 23px/1.05 Anybody,sans-serif;margin-bottom:6px}
+.count{right:clamp(16px,4vw,56px);bottom:clamp(16px,4vw,48px);width:170px;height:170px;border-radius:50%;background:#fff;border:10px solid var(--blue);display:grid;place-content:center;text-align:center;font:850 84px/1 Anybody,sans-serif;color:var(--blue);transform:scale(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.count.show{transform:none}
+.count.up{background:var(--orange);font-size:30px;animation:ring .12s linear 6 alternate}
+@keyframes ring{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+#plug{pointer-events:auto;cursor:grab;touch-action:none}
+#plug.drag{cursor:grabbing}
+#plug .hit{fill:transparent}
+
+@media(max-width:1179px){
+  .intro{position:static;width:auto;max-width:min(66vw,34em);margin-top:16px;font-size:17px}
+}
+@media(max-width:900px){
+  body{font-size:16.5px}
+  .slack{height:84px}
+  .dock{border-radius:26px;padding:0 8px 8px}
+  .ports{display:flex;overflow-x:auto}
+  .port{flex:0 0 104px}
+  .screen{border-radius:19px}
+  .panel{grid-template-columns:minmax(0,1fr);align-content:start;grid-area:auto}
+  .built .tx0,.why{grid-template-columns:minmax(0,1fr)}
+  .fc,.led,.lead,.grp,.skills{grid-template-columns:minmax(0,1fr)}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .sock{right:calc(var(--lane)*.72 - 27px)}
+}
+@media(max-width:560px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg button{padding:8px 13px}
+  .board{padding:12px}
+  .tvset{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"tv tv" "ph pick";gap:14px}
+  nav{justify-content:space-between;gap:0 12px;font-size:15px}
+  .pl{font-size:13px}
+  .bars{gap:2px}
+  .row{grid-template-columns:minmax(0,1fr) 94px;gap:4px 14px;margin-bottom:10px}
+  .row span{grid-area:1/1;align-self:end}.row .track{grid-area:2/1;height:18px}.row .step{grid-area:1/2/3/3}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.gust{display:none}.windy *,.tile.spin svg,.eq i,.count.up{animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#experience">Skip to experience</a>
+<div class="page" id="page">
+<svg class="cables" id="under" aria-hidden="true"><path class="c" id="chain"/><g id="nodes"></g><g id="pkg"><rect x="-23" y="-21" width="46" height="42" rx="7" fill="#ff6f2e" stroke="#1b1296" stroke-width="5"/><path d="M-23-5H23M0-21V-5" stroke="#1b1296" stroke-width="5"/></g></svg>
+
+<header class="wrap" id="hero">
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
+  <div class="top">
+    <h1 id="name" aria-label="Gautama Bharadwaj"><span aria-hidden="true">Gautama</span><span aria-hidden="true">Bharadwa<i id="jay">j</i></span></h1>
+    <p class="intro" id="intro">Software engineer at Intel in Folsom, CA. I own Windows chipset drivers and build AI tools for engineers.</p>
+  </div>
+  <div class="slack" aria-hidden="true"></div>
+  <div class="dock" id="projects">
+    <div class="ports" role="tablist" aria-label="Projects" id="ports"></div>
+    <div class="mine"><h2>Personal projects</h2><p>Separate from my work at Intel. Plug into one to try it.</p></div>
+    <div class="screen" id="screen">
+      <div class="inst gone" id="inst" aria-hidden="true"><svg viewBox="0 0 92 92" fill="none" stroke="#cdbcf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="60" height="60" rx="13"/><path d="M34 16V5M58 16V5M34 87V76M58 87V76M16 34H5M16 58H5M87 34H76M87 58H76"/><path class="q" stroke="#ff6f2e" d="M37 38a9 9 0 1 1 13 8c-3 1.600-4 3-4 6M46 61v.1"/><path class="ok" stroke="#ff6f2e" d="M33 47l9 9 18-19"/></svg><b id="iname"></b><p id="istep"></p><div class="bar"><i id="ibar"></i></div></div>
+
+      <article class="panel" id="p-ipl" style="--bg:var(--lilac)">
+        <div><h3>IPL data analysis</h3><p>180 used to win games. Now 220 might not. Ball-by-ball data for every IPL match from 2008 to 2026, used to find out what changed in T20 batting, when it changed, and why.</p>
+        <div class="links"><a href="https://gautama-bharadwaj.github.io/ipl-data-analysis/">Read the story</a><a href="https://github.com/gautama-bharadwaj/ipl-data-analysis">See the code</a></div></div>
+        <div class="demo"><p class="read" id="iplr" aria-live="polite"></p><div class="bars" id="ipl" role="group" aria-label="Average first-innings total by season"></div><div class="axis"><span>2008</span><span>2026</span></div><p class="note">Average first-innings total, full-length matches. The darker bars start at 2023, where the data points to a break. Pick a season to read it.</p></div>
+      </article>
+
+      <article class="panel" id="p-isl" style="--bg:#0d6b42;--fg:#fff">
+        <div><h3>Indian Super League data analysis</h3><p>Thirteen seasons and 1,236 matches: how the league has changed since 2014, and who the best players in each position have been, measured with per-match stats and expected goals.</p>
+        <div class="links"><a href="https://gautama-bharadwaj.github.io/isl-data-analysis/">Read the report</a><a href="https://github.com/gautama-bharadwaj/isl-data-analysis">See the code</a></div></div>
+        <div class="demo"><p class="read" id="islr" aria-live="polite" style="min-height:3em"></p><div class="pitch" id="isl"></div><p class="note">Best XI since 2019–20, from players with at least 2,000 minutes. Scores are out of 100, against everyone who played that position.</p></div>
+      </article>
+
+      <article class="panel" id="p-fuel" style="--bg:#fff">
+        <div><h3>Fuel Cell Perusal</h3><p>Simulate a proton exchange membrane fuel cell in the browser and see how its operating conditions affect its performance. Built in 2020 as a team engineering project with Harikrishnan U, Navedya Ojha and Venu Bhargav.</p>
+        <div class="links"><a href="https://fuelcellperusal.com/">Open the simulator</a><a href="https://github.com/gautama-bharadwaj/Fuel-Cell-Perusal">See the code</a></div></div>
+        <div class="demo fc"><div><p class="read" id="fcr" aria-live="polite"></p><svg id="fc" viewBox="0 0 370 262" role="img" aria-label="Polarization curve: cell voltage against current density"></svg></div>
+          <div><label for="fT">Temperature <output id="oT"></output></label><input type="range" id="fT" min="303" max="363" value="330"><label for="fL">Limiting current <output id="oL"></output></label><input type="range" id="fL" min="2" max="8" step=".1" value="4"><label for="fM">Membrane <output id="oM"></output></label><input type="range" id="fM" min="50" max="3000" step="10" value="178"><p class="note">Runs the site's own Model 2 equations.</p></div></div>
+      </article>
+
+      <article class="panel" id="p-couch" style="--bg:#2b0f3f;--fg:#fff">
+        <div class="tx0 about"><div><h3>Couchcade</h3><div class="seg" role="group" aria-label="View"><button aria-pressed="true">Try it</button><button aria-pressed="false">How it's built</button></div></div><div><p>Party games on the big screen, with your phone as the controller. Twenty games for 2 to 10 players. Phones join by scanning a QR code, and nobody installs anything.</p>
+        <div class="links"><a href="https://couchcade.app">Host a game</a><a href="https://github.com/gautama-bharadwaj/couchcade">See the code</a></div></div></div>
+        <div class="demo"><div class="tvset"><img class="tv" id="ctv" src="img/lobby-tv.webp" alt="Couchcade lobby on the TV"><img class="ph" id="cph" src="img/lobby-phone.webp" alt="Couchcade lobby on a phone"><div class="pick" id="cpick" role="group" aria-label="Choose a game to show"></div></div></div>
+      </article>
+
+      <article class="panel" id="p-home" style="--bg:#bfe3f5">
+        <div class="tx0"><div><h3>Home automation</h3><div class="seg" role="group" aria-label="View"><button aria-pressed="true">Try it</button><button aria-pressed="false">How it's built</button></div></div><div><p>A Raspberry Pi touchscreen, a wall tablet and a small home server that run a house together: lights, a ceiling fan, music, climate, timers, weather, sports scores, a photo frame and network-wide ad blocking.</p><p class="note">The code is private. This panel is a simulation with sample values, and the diagram is simplified.</p></div></div>
+        <div class="demo"><div class="tiles" id="tiles"></div><p class="trail" id="trail" role="status"></p></div>
+      </article>
+
+      <article class="panel" id="p-kin" style="--bg:#ffd3bd">
+        <div class="tx0"><div><h3>Kinetic Lab</h3><div class="seg" role="group" aria-label="View"><button aria-pressed="true">Try it</button><button aria-pressed="false">How it's built</button></div></div><div><p>A dashboard for everything you log on Strava: what you've improved, your streaks and personal records, and what to train next.</p>
+        <div class="links"><a href="https://github.com/gautama-bharadwaj/kinetic-lab">See the code</a></div></div></div>
+        <div class="demo"><p class="read" id="kinr" aria-live="polite"></p><div id="kin"></div><p class="note">Weekly sets for each muscle group. The dashed lines mark the target range of 10 to 20. Sample data.</p></div>
+      </article>
+
+      <article class="panel" id="p-led" style="--bg:#ffd84d">
+        <div class="tx0"><div><h3>Pocket Ledger</h3><div class="seg" role="group" aria-label="View"><button aria-pressed="true">Try it</button><button aria-pressed="false">How it's built</button></div></div><div><p>A private monthly budget dashboard that updates itself every morning, sorts transactions into categories and recalculates as soon as you correct one.</p><p class="note">The code is private. Every number shown here is made-up demo data, and the diagram is simplified.</p></div></div>
+        <div class="demo"><p class="read" id="ledr" aria-live="polite"></p><div class="led"><div id="cats"></div><div id="txs"></div></div></div>
+      </article>
+    </div>
+    <div class="stat"><span id="stat" role="status"></span><span id="count"></span></div>
+  </div>
+</header>
+
+<main>
+<section class="exp" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <article class="job"><header><i class="node"></i><h3>Intel Corporation</h3><p>Software Development Engineer, August 2023 to present</p></header>
+    <div class="grp"><h4>Windows chipset drivers<small>Product owner, 2025 to present</small></h4><ul>
+      <li>Own Intel's Windows chipset driver package, which enables Windows device identification for Intel platform components, across client and server platforms, from packaging and Microsoft HLK/WHQL certification through public release.</li>
+      <li>Built AI tools that validate installers and drivers across multiple virtual machines.</li>
+      <li>Built AI agent skills that work across Claude Code, Codex, Antigravity and GitHub Copilot, helping engineers find documentation and automate routine checks.</li></ul></div>
+    <div class="grp"><h4>Platform audio performance<small>2025 to 2026</small></h4><p>Worked on a C++ Windows service that reduces audio glitches on Intel systems by monitoring glitches and latency, and tuning power and performance settings.</p></div>
+    <div class="grp"><h4>USB Type-C Power Delivery<small>2023 to 2025</small></h4><ul>
+      <li>Built a USB Power Delivery device emulator and protocol fuzzer (STM32, C, FreeRTOS, Python) that stands in for chargers, docks and other devices, so testing doesn't need the physical hardware.</li>
+      <li>Validated and released USB Type-C, USB4/Thunderbolt and DisplayPort firmware for client platforms.</li>
+      <li>Built a web application for testing USB4 and DisplayPort signal quality (Vue.js, Node).</li></ul></div>
+    <div class="grp"><h4>Mentoring</h4><p>Mentored 30+ interns and 20+ new-grad engineers and led a monthly new-grad cohort.</p></div>
+    <div class="grp"><h4>Graduate Technical Intern<small>June to September 2022</small></h4><p>Wrote automation scripts that validate USB-C and DisplayPort subsystems across Intel platforms.</p></div>
+  </article>
+  <article class="job"><header><i class="node"></i><h3>Chipster Technologies</h3><p>Product Development Engineer and Full Stack Developer, Bengaluru, June 2020 to July 2021</p></header>
+    <div class="grp"><h4>Industrial IoT</h4><ul><li>Industrial IoT modules for inventory management and preventive maintenance for plastic manufacturers.</li><li>Scheduled analytics-reporting module with KPIs.</li><li>Research on mmWave/THz sensors for quality testing.</li></ul></div>
+  </article>
+  <article class="job"><header><i class="node"></i><h3>Earlier internships</h3><p>2018 to 2020</p></header>
+    <div class="grp"><h4>Indian Institute of Science</h4><p>Fuel-cell simulation and health-assessment tool, and a web-based FFT tool detecting abnormal engine combustion (published).</p></div>
+    <div class="grp"><h4>GlobalEdge</h4><p>Wi-Fi-controlled rotary table for test equipment, using socket programming.</p></div>
+    <div class="grp"><h4>Kuber Paper &amp; Pack and Allwyn Bikes</h4><p>IoT shop-floor visibility and asset tracking.</p></div>
+  </article>
+</div></section>
+
+<section class="res" id="research"><div class="wrap">
+  <h2>Education and research</h2>
+  <div class="lead">
+    <div><div class="thesis">
+      <svg viewBox="16 14 474 162" role="img" aria-label="Diagram of light passing from a headset display through two lenses into an eye and focusing on the retina">
+        <g fill="none" stroke="#ff6f2e" stroke-width="3"><path d="M44 95 150 38 292 62 392 78 470 95"/><path d="M44 95 150 95 470 95"/><path d="M44 95 150 152 292 128 392 112 470 95"/></g>
+        <rect x="26" y="34" width="18" height="122" rx="5" fill="#cdbcf8"/>
+        <path d="M150 22q26 73 0 146q-26-73 0-146z" fill="#cdbcf8" fill-opacity=".55" stroke="#fff" stroke-width="3"/><path d="M292 40q20 55 0 110q-20-55 0-110z" fill="#cdbcf8" fill-opacity=".55" stroke="#fff" stroke-width="3"/>
+        <circle cx="426" cy="95" r="52" fill="none" stroke="#fff" stroke-width="3"/><path d="M382 66q-18 29 0 58" fill="none" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <p class="lab" aria-hidden="true"><span>Display</span><span>Lenses</span><span>Retina</span></p>
+      <h3>A VR headset for retinal imaging</h3><p>M.S. thesis at the UC Davis LARA lab, 2022 to 2023: multi-modal retinal imaging that combines fundus/SLO and OCT.</p>
+    </div>
+  <h3 class="sub">Publications</h3>
+  <ul class="pubs"><li>Bharadwaj, G. (2023). Optical Simulation and Design of a Virtual Reality Headset for Retinal Imaging. M.S. Thesis, UC Davis.</li><li>Bharadwaj, G., Shivapuji, A.M. (2020). Remote Diagnostic Assessment Tool for Engines. REV2019, LNNS vol. 80, Springer.</li></ul>
+    </div>
+    <ul class="plain">
+      <li><strong>UC Davis</strong>M.S. in Electrical and Computer Engineering. Teaching assistant, 2022.</li>
+      <li><strong>BMS Institute of Technology, Bengaluru</strong>B.E. in Electrical and Electronics Engineering.</li>
+      <li><strong>Work-zone warning system</strong>Camera and radar warning system for Caltrans, at the LARA lab.</li>
+      <li><strong>Pedestrian and bike traffic</strong>Traffic volume model at UC Davis ITS, 2021, with a Google Scholar scraper.</li>
+      <li><strong>GPU de Bruijn graph compaction</strong>TwoPaCo in CUDA, 3.5x over CPU.</li>
+      <li><strong>Image de-raining</strong>Conditional GAN in PyTorch.</li>
+    </ul>
+  </div>
+  <h3 class="sub">Skills</h3>
+  <dl class="skills">
+    <div><dt>Languages</dt><dd>C, C++, Python, PowerShell, JavaScript, SQL, CUDA, Bash</dd></div>
+    <div><dt>Embedded and protocols</dt><dd>STM32, FreeRTOS, UART, USB Power Delivery, USB4/Thunderbolt, DisplayPort Alt Mode, UCSI</dd></div>
+    <div><dt>Windows platform</dt><dd>INF and driver store, pnputil, HLK/WHQL, WDK tools, Windows services, ETW, named-pipe IPC, MSI installers</dd></div>
+    <div><dt>Web and data</dt><dd>Vue.js, Node.js, SQL Server, IIS</dd></div>
+    <div><dt>DevOps and quality</dt><dd>GitHub Actions, Jenkins, static analysis, Git</dd></div>
+    <div><dt>Analysis</dt><dd>Power and performance measurement, ETL/WPA traces, Python data analysis, MATLAB, PyTorch</dd></div>
+    <div><dt>AI tooling</dt><dd>Agent workflows, portable agent skills (Claude Code, Codex, Antigravity, GitHub Copilot), RAG, LLM structured outputs</dd></div>
+    <div><dt>Leadership</dt><dd>End-to-end product ownership, release management, cross-org coordination, mentoring</dd></div>
+    <div><dt>Languages spoken</dt><dd>English and Kannada</dd></div>
+  </dl>
+</div></section>
+
+<section class="con" id="contact"><div class="wrap">
+  <div class="box"><i class="sock" id="sock" aria-hidden="true"></i><h2>Get in touch</h2><p>Send me a message on LinkedIn, or look through the public projects on GitHub.</p>
+  <div class="act"><a href="https://www.linkedin.com/in/gautama-bharadwaj">Message me on LinkedIn</a><a href="https://github.com/gautama-bharadwaj">View my GitHub</a></div></div>
+  <footer>Gautama Bharadwaj, Folsom, California</footer>
+</div></section>
+</main>
+
+<svg class="cables" id="over" aria-hidden="true"><g id="endplug"></g><path class="c" id="live"/><g id="plug"><rect class="hit" x="-34" y="-30" width="68" height="100"/><g id="tip"><rect x="-17" y="50" width="34" height="17" rx="5" fill="#fff"/><rect x="-11" y="57" width="22" height="3" rx="1.5" fill="#1b1296"/></g><rect id="relief" x="-9" y="-14" width="18" height="20" rx="4" fill="#1b1296"/><rect x="-26" y="0" width="52" height="52" rx="13" fill="#cdbcf8"/><path d="M-9 34v-12M0 38V14M9 34v-12" stroke="#1b1296" stroke-width="4" stroke-linecap="round"/></g></svg>
+</div>
+<script src="site.js"></script>
+<script src="arch.js"></script>
+</body>
+</html>
